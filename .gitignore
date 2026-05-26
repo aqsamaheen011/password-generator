@@ -1,0 +1,25 @@
+# Git Ignore File
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+.env
+.DS_Store
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+node_modules/
+.sass-cache/
+*.swp
+*.swo
+*~

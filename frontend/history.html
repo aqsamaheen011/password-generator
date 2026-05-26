@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes">
+    <meta name="description" content="View and manage your password history with search and filtering options.">
+    <meta name="theme-color" content="#3B82F6">
+    <title>Password History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/modern-styles.css">
+</head>
+<body data-page="history" class="theme-dark">
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="app-shell">
+        <aside class="app-sidebar" aria-label="App navigation"></aside>
+        <main class="app-main">
+            <header class="page-header">
+                <h1>Password History</h1>
+                <p class="page-subtitle">Search, filter, and manage passwords you've generated in this app.</p>
+            </header>
+
+            <div class="history-controls">
+                <input type="text" id="searchHistory" placeholder="Search passwords…" class="search-box">
+                <select id="filterStrength" class="filter-select">
+                    <option value="">All strengths</option>
+                    <option value="Very Weak">Very Weak</option>
+                    <option value="Weak">Weak</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Good">Good</option>
+                    <option value="Strong">Strong</option>
+                    <option value="Very Strong">Very Strong</option>
+                </select>
+                <button type="button" class="btn btn-danger" onclick="clearHistory()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-clock-rotate-left"></i>
+                    <h2>Generated Passwords</h2>
+                </div>
+                <div class="card-body">
+                    <div id="historyList" class="history-list">
+                        <p class="empty-message">No history yet. Generate passwords to see them here.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer"><div class="footer-bottom"><p>&copy; 2024 SecurePass Generator. All rights reserved.</p></div></footer>
+
+    <script src="/assets/script.js"></script>
+    <script src="/assets/app-layout.js"></script>
+    <script src="/assets/history.js"></script>
+</body>
+</html>

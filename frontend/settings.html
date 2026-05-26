@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes">
+    <meta name="description" content="Customize your password generator settings and preferences.">
+    <meta name="theme-color" content="#3B82F6">
+    <title>Settings - SecurePass Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/modern-styles.css">
+</head>
+<body data-page="settings" class="theme-dark">
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="app-shell">
+        <aside class="app-sidebar" aria-label="App navigation"></aside>
+
+        <main class="app-main">
+            <header class="page-header">
+                <h1><i class="fas fa-gear" style="color:var(--blue-light);margin-right:0.5rem;"></i> Settings</h1>
+                <p class="page-subtitle">Customize defaults, history, and security — changes are saved locally on your device.</p>
+            </header>
+
+            <div class="settings-layout">
+                <nav class="settings-nav-horizontal" aria-label="Settings sections">
+                    <div class="settings-nav-row">
+                        <a href="#defaults" class="settings-tab" data-tab="defaults">Default</a>
+                        <a href="#history" class="settings-tab" data-tab="history">History</a>
+                    </div>
+                    <div class="settings-nav-row">
+                        <a href="#security" class="settings-tab" data-tab="security">Security</a>
+                        <a href="#help" class="settings-tab" data-tab="help">Help</a>
+                    </div>
+                </nav>
+
+                <div class="settings-sections">
+
+                    <section id="defaults" class="settings-section card settings-tab-panel" data-panel="defaults">
+
+                        <div class="card-header">
+                            <i class="fas fa-sliders"></i>
+                            <h2>Default Generation</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="defaultLength">Default password length</label>
+                                <input type="number" id="defaultLength" min="8" max="128" value="16">
+                            </div>
+                            <div class="form-group">
+                                <label>Default character types</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" id="defaultUpper" checked> Uppercase (A–Z)</label>
+                                    <label><input type="checkbox" id="defaultLower" checked> Lowercase (a–z)</label>
+                                    <label><input type="checkbox" id="defaultDigits" checked> Numbers (0–9)</label>
+                                    <label><input type="checkbox" id="defaultSymbols"> Symbols (!@#$…)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveDefaults()">
+                                <i class="fas fa-save"></i> Save Defaults
+                            </button>
+                        </div>
+                    </section>
+
+                    <section id="history" class="settings-section card">
+                        <div class="card-header">
+                            <i class="fas fa-clock-rotate-left"></i>
+                            <h2>History</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="historyRetention">Keep history for</label>
+                                <select id="historyRetention">
+                                    <option value="7">7 days</option>
+                                    <option value="30" selected>30 days</option>
+                                    <option value="90">90 days</option>
+                                    <option value="365">1 year</option>
+                                    <option value="0">Forever</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="autoSaveHistory" checked>
+                                    Automatically save generated passwords
+                                </label>
+                            </div>
+                            <button type="button" class="btn btn-danger" onclick="clearAllHistory()">
+                                <i class="fas fa-trash"></i> Clear All History
+                            </button>
+                        </div>
+                    </section>
+
+                    <section id="security" class="settings-section card">
+                        <div class="card-header">
+                            <i class="fas fa-lock"></i>
+                            <h2>Security</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="clipboardClear" checked>
+                                    Clear clipboard after 5 minutes
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="hidePasswords">
+                                    Hide passwords by default
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionTimeout">Session timeout</label>
+                                <select id="sessionTimeout">
+                                    <option value="0">No timeout</option>
+                                    <option value="15">15 minutes</option>
+                                    <option value="30" selected>30 minutes</option>
+                                    <option value="60">1 hour</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="about" class="settings-section card">
+                        <div class="card-header">
+                            <i class="fas fa-circle-info"></i>
+                            <h2>About</h2>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>SecurePass Generator</strong> — Version 1.0.0</p>
+                            <p>Professional password generation and strength analysis for everyday security.</p>
+                            <p class="small-text">All passwords are generated locally in your browser. Nothing is sent to external servers.</p>
+                        </div>
+                    </section>
+
+                    <section id="help" class="settings-section card">
+                        <div class="card-header">
+                            <i class="fas fa-circle-question"></i>
+                            <h2>Help &amp; Support</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Quick links to learn more:</p>
+                            <ul class="help-links">
+                                <li><a href="security-tips.html"><i class="fas fa-shield-halved"></i> Security Tips</a></li>
+                                <li><a href="generator.html"><i class="fas fa-wand-magic-sparkles"></i> Password Generator</a></li>
+                                <li><a href="analyzer.html"><i class="fas fa-chart-line"></i> Strength Analyzer</a></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <div class="settings-actions">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> Save All Settings
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-lg" onclick="resetSettings()">
+                            <i class="fas fa-rotate-left"></i> Reset to Defaults
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 SecurePass Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/script.js"></script>
+    <script src="/assets/app-layout.js"></script>
+    <script src="/assets/settings.js"></script>
+</body>
+</html>

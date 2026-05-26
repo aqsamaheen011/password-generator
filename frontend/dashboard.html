@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes">
+    <meta name="description" content="SecurePass Generator dashboard">
+    <meta name="theme-color" content="#0F172A">
+    <title>Dashboard - SecurePass Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/modern-styles.css">
+</head>
+<body data-page="dashboard" class="theme-dark">
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="app-shell">
+        <aside class="app-sidebar" aria-label="App navigation"></aside>
+
+        <main class="app-main">
+            <div class="dash-pro-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Overview of your password security workspace. Use the sidebar or tools below to get started.</p>
+                </div>
+                <div class="dashboard-quick-actions">
+                    <a class="btn btn-primary btn-lg" href="generator.html"><i class="fas fa-wand-magic-sparkles"></i> New Password</a>
+                    <a class="btn btn-secondary btn-lg" href="analyzer.html"><i class="fas fa-chart-line"></i> Analyze</a>
+                </div>
+            </div>
+
+            <div class="dash-stats-row">
+                <div class="dash-stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-key"></i></div>
+                    <div class="stat-num" id="statCount">0</div>
+                    <div class="stat-name">Passwords Generated</div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="stat-icon green"><i class="fas fa-shield-halved"></i></div>
+                    <div class="stat-num" id="statBest">—</div>
+                    <div class="stat-name">Best Strength</div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+                    <div class="stat-num" id="statRecent">—</div>
+                    <div class="stat-name">Recent Activity</div>
+                </div>
+            </div>
+
+            <h2 class="section-heading">Security Tools</h2>
+            <div class="tools-grid-pro">
+                <a class="tool-card-pro" href="generator.html">
+                    <div class="tool-icon-box gen"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <div>
+                        <h3>Generator</h3>
+                        <p>Create strong, customizable passwords</p>
+                    </div>
+                </a>
+                <a class="tool-card-pro" href="analyzer.html">
+                    <div class="tool-icon-box ana"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <h3>Analyzer</h3>
+                        <p>Check strength and get recommendations</p>
+                    </div>
+                </a>
+                <a class="tool-card-pro" href="batch.html">
+                    <div class="tool-icon-box bat"><i class="fas fa-layer-group"></i></div>
+                    <div>
+                        <h3>Batch</h3>
+                        <p>Generate multiple passwords at once</p>
+                    </div>
+                </a>
+                <a class="tool-card-pro" href="history.html">
+                    <div class="tool-icon-box his"><i class="fas fa-clock-rotate-left"></i></div>
+                    <div>
+                        <h3>History</h3>
+                        <p>View and manage saved passwords</p>
+                    </div>
+                </a>
+                <a class="tool-card-pro" href="security-tips.html">
+                    <div class="tool-icon-box tip"><i class="fas fa-book"></i></div>
+                    <div>
+                        <h3>Security Tips</h3>
+                        <p>Best practices for online safety</p>
+                    </div>
+                </a>
+                <a class="tool-card-pro" href="settings.html">
+                    <div class="tool-icon-box set"><i class="fas fa-gear"></i></div>
+                    <div>
+                        <h3>Settings</h3>
+                        <p>Theme, defaults, and preferences</p>
+                    </div>
+                </a>
+            </div>
+
+            <section class="quick-gen-pro">
+                <h2 class="qg-title"><i class="fas fa-bolt"></i> Quick Generate</h2>
+                <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;">
+                    <div class="form-group" style="margin:0;flex:1;min-width:220px;">
+                        <label class="field-label">Password Length</label>
+                        <div class="input-group">
+                            <input type="range" id="quickLength" min="8" max="128" value="16" style="flex:1;">
+                            <span id="lengthDisplay">16</span>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin:0;flex:1;min-width:280px;">
+                        <label class="field-label">Character Types</label>
+                        <div class="checkbox-group" style="flex-direction:row;flex-wrap:wrap;gap:1rem;">
+                            <label><input type="checkbox" id="quickUpper" checked> Uppercase</label>
+                            <label><input type="checkbox" id="quickLower" checked> Lowercase</label>
+                            <label><input type="checkbox" id="quickDigits" checked> Numbers</label>
+                            <label><input type="checkbox" id="quickSymbols"> Symbols</label>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="quickGenerate()">
+                        <i class="fas fa-wand-magic-sparkles"></i> Generate
+                    </button>
+                </div>
+                <div id="quickResult" class="password-display" style="display:none;margin-top:1.25rem;">
+                    <input type="text" id="quickPassword" class="input-large" readonly placeholder="Your password will appear here">
+                    <button type="button" class="btn-copy" onclick="copyPassword('quickPassword')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <div class="strength-bar" style="margin-top:1rem;">
+                    <div id="strengthMeter" class="strength-meter"></div>
+                </div>
+                <div class="strength-label" id="strengthLabel" style="margin-top:0.75rem;font-size:1.1rem;">Not generated yet</div>
+            </section>
+
+            <h2 class="section-heading">Activity</h2>
+            <div class="dash-bottom-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-list"></i>
+                        <h2>Latest Passwords</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="recent-list" id="recentList"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-circle-info"></i>
+                        <h2>Getting Started</h2>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size:1.05rem;color:var(--text-muted);line-height:1.65;margin-bottom:1rem;">
+                            Use the <strong style="color:var(--text-primary);">Generator</strong> for full options, or run a quick password above. Open any tool from the sidebar menu.
+                        </p>
+                        <p class="empty-message" id="statsEmpty" style="padding:0;text-align:left;">No passwords yet — generate one to see stats update.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 SecurePass Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/script.js"></script>
+    <script src="/assets/app-layout.js"></script>
+    <script src="/assets/dashboard.js"></script>
+</body>
+</html>

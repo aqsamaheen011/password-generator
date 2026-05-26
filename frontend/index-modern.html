@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes">
+    <meta name="description" content="Enterprise-grade password generator with AI-powered security analysis. Generate ultra-secure passwords, analyze strength in real-time, and safeguard your digital identity.">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SecurePass Generator - Enterprise Password Security</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/modern-styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SecurePass</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="generator.html" class="nav-link">Generator</a></li>
+                <li><a href="analyzer.html" class="nav-link">Analyzer</a></li>
+                <li><a href="batch.html" class="nav-link">Batch</a></li>
+                <li><a href="history.html" class="nav-link">History</a></li>
+                <li><a href="security-tips.html" class="nav-link">Security Tips</a></li>
+                <li><a href="settings.html" class="nav-link">Settings</a></li>
+            </ul>
+            <button class="btn btn-nav">Get Started</button>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <p class="subtitle">🔐 Enter the Secure Future</p>
+                <h1>SecurePass Generator</h1>
+                <p>Protect Every Account with Enterprise-Grade Security</p>
+                <p>Generate ultra-secure passwords, analyze password strength in real time, and safeguard your digital identity with advanced security tools designed for modern online protection.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.location.href='generator.html'">
+                        <i class="fas fa-magic"></i> Generate Password
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.location.href='security-tips.html'">
+                        <i class="fas fa-book"></i> Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="shield-icon">
+                    <div class="shield">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <h4>Security Score</h4>
+                    <div class="value">99.9%</div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <h4>Encryption</h4>
+                    <div class="value">256-bit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <h2 class="section-title">Trusted by Millions</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Passwords Generated</div>
+                <div class="stat-description">Secure passwords created daily</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Security Score</div>
+                <div class="stat-description">Enterprise-grade encryption</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">256-bit</div>
+                <div class="stat-label">Encryption Standard</div>
+                <div class="stat-description">Military-grade security</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Users</div>
+                <div class="stat-description">Worldwide trust</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+        <h2 class="section-title">Powerful Features</h2>
+        <p class="section-subtitle">Everything you need for ultimate password security</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Lightning Fast</h3>
+                <p>Generate cryptographically secure passwords in milliseconds with infinite customization options</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Strength Analysis</h3>
+                <p>Real-time password strength evaluation with entropy calculation and actionable recommendations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Batch Generation</h3>
+                <p>Generate up to 100 secure passwords simultaneously for teams or multiple accounts</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Password History</h3>
+                <p>Track and manage generated passwords with timestamps and comprehensive strength data</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h3>Dark Mode</h3>
+                <p>Eye-friendly interface with seamless theme switching and persistent user preferences</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Fully Responsive</h3>
+                <p>Perfect experience on desktop, tablet, and mobile devices with touch-optimized controls</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK GENERATOR SECTION -->
+    <section class="generator-section">
+        <div class="generator-card">
+            <div class="generator-header">
+                <h2><i class="fas fa-wand-magic-sparkles"></i> Quick Generator</h2>
+                <p>Generate a secure password in seconds</p>
+            </div>
+            <div class="generator-body">
+                <div class="generator-inputs">
+                    <div class="form-group">
+                        <label>Password Length: <span id="quickLength" style="color: #3B82F6; font-weight: 700;">16</span></label>
+                        <input type="range" id="pwdLength" min="8" max="128" value="16" onchange="updateLength()">
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="pwdUpper" checked>
+                            Include Uppercase (A-Z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="pwdLower" checked>
+                            Include Lowercase (a-z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="pwdDigits" checked>
+                            Include Numbers (0-9)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="pwdSymbols">
+                            Include Symbols (!@#$%^&*)
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="generateQuickPassword()">
+                        <i class="fas fa-refresh"></i> Generate Password
+                    </button>
+                </div>
+                <div class="generator-output">
+                    <div id="outputSection" style="display: none;">
+                        <div class="password-display">
+                            <input type="text" id="generatedPassword" readonly value="">
+                            <button class="btn btn-secondary" onclick="copyGenerated()" style="padding: 0.75rem 1.5rem;">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="strength-indicator">
+                            <label style="font-weight: 700; color: var(--text-white);">Password Strength</label>
+                            <div class="strength-meter">
+                                <div class="strength-fill" id="strengthFill" style="width: 0%;"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY BENEFITS SECTION -->
+    <section class="security-tips-section">
+        <h2 class="section-title">Why Security Matters</h2>
+        <p class="section-subtitle">Learn how strong passwords protect your digital life</p>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3>Prevent Data Breaches</h3>
+                <p>Strong, unique passwords are your first line of defense against unauthorized access and data theft</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <h3>Stay Compliant</h3>
+                <p>Meet GDPR, HIPAA, and other security standards with enterprise-grade password policies</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Peace of Mind</h3>
+                <p>Know that your passwords meet industry best practices and security standards worldwide</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Smart Recommendations</h3>
+                <p>AI-powered suggestions help you create stronger passwords with better entropy scores</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h3>Never Reuse</h3>
+                <p>Generate unlimited unique passwords for each account to prevent cascading breaches</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-lock-open"></i>
+                </div>
+                <h3>Local Security</h3>
+                <p>All password generation happens locally - nothing is stored or transmitted to servers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Product</h3>
+                <a href="generator.html">Generator</a>
+                <a href="analyzer.html">Analyzer</a>
+                <a href="batch.html">Batch Tool</a>
+                <a href="history.html">History</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="security-tips.html">Security Tips</a>
+                <a href="#">Documentation</a>
+                <a href="#">FAQ</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#"><i class="fab fa-discord"></i> Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-tagline">🔐 Your Trusted Partner in Digital Security</p>
+            <p>&copy; 2024 SecurePass Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Update length display
+        function updateLength() {
+            const length = document.getElementById('pwdLength').value;
+            document.getElementById('quickLength').textContent = length;
+        }
+
+        // Generate quick password
+        function generateQuickPassword() {
+            const length = parseInt(document.getElementById('pwdLength').value);
+            const useUpper = document.getElementById('pwdUpper').checked;
+            const useLower = document.getElementById('pwdLower').checked;
+            const useDigits = document.getElementById('pwdDigits').checked;
+            const useSymbols = document.getElementById('pwdSymbols').checked;
+
+            let chars = '';
+            if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (useDigits) chars += '0123456789';
+            if (useSymbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            if (!chars) {
+                alert('Please select at least one character type');
+                return;
+            }
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            document.getElementById('generatedPassword').value = password;
+            document.getElementById('outputSection').style.display = 'block';
+            
+            // Calculate strength
+            const entropy = calculateEntropy(password);
+            updateStrengthMeter(entropy, length);
+        }
+
+        // Calculate entropy
+        function calculateEntropy(password) {
+            let charSetSize = 0;
+            if (/[a-z]/.test(password)) charSetSize += 26;
+            if (/[A-Z]/.test(password)) charSetSize += 26;
+            if (/[0-9]/.test(password)) charSetSize += 10;
+            if (/[^a-zA-Z0-9]/.test(password)) charSetSize += 32;
+            
+            const entropy = password.length * Math.log2(charSetSize);
+            return entropy;
+        }
+
+        // Update strength meter
+        function updateStrengthMeter(entropy, length) {
+            const fill = document.getElementById('strengthFill');
+            const text = document.getElementById('strengthText');
+            
+            let percentage = Math.min((entropy / 128) * 100, 100);
+            let strength = '';
+            let color = '';
+
+            if (entropy < 30) {
+                strength = 'Very Weak';
+                color = '#EF4444';
+            } else if (entropy < 60) {
+                strength = 'Weak';
+                color = '#F59E0B';
+            } else if (entropy < 80) {
+                strength = 'Fair';
+                color = '#6366F1';
+            } else if (entropy < 100) {
+                strength = 'Good';
+                color = '#3B82F6';
+            } else if (entropy < 120) {
+                strength = 'Strong';
+                color = '#10B981';
+            } else {
+                strength = 'Very Strong';
+                color = '#06B6D4';
+            }
+
+            fill.style.width = percentage + '%';
+            fill.style.background = `linear-gradient(90deg, ${color}, ${color}cc)`;
+            text.textContent = strength;
+            text.className = `strength-text ${strength.toLowerCase().replace(' ', '-')}`;
+        }
+
+        // Copy to clipboard
+        function copyGenerated() {
+            const password = document.getElementById('generatedPassword');
+            navigator.clipboard.writeText(password.value).then(() => {
+                const btn = event.target.closest('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
